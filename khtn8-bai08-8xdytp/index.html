@@ -549,6 +549,7 @@ table.tf.tk th{white-space:normal; overflow-wrap:normal; word-break:normal; line
   .opt.word .w{font-size:clamp(1.1rem,6.2vw,2rem); overflow-wrap:anywhere; line-height:1.15;}
   .opt.word{padding-top:60px;}
   .ml-it{font-size:.95rem; padding:10px 8px; overflow-wrap:anywhere;}
+  .opts.gon.dai{grid-template-columns:1fr!important;}
   table.tf>tbody{border-spacing:0 6px;}
   table.tf td{overflow-wrap:break-word;}
   table.tf.tk{font-size:1rem;}
@@ -725,7 +726,8 @@ function imgMiss(el,f){MISSING.add(f);const b=el.parentElement.querySelector('.s
 function gonOpts(q,img,mac){ // đáp án ngắn -> ô gọn, ít dòng
   const n=q.options.length, ngan=q.options.every(o=>String(o.text||'').length<=24&&!/\n/.test(o.text||''));
   if(!ngan||(img&&!WIDE.includes(img))) return `<div class="opts${mac?' '+mac:''}">`;
-  const cot=n<=4?n:Math.ceil(n/2); return `<div class="opts gon" style="--cot:${cot}">`; }
+  const dai=q.options.some(o=>String(o.text||'').replace(/⟦[^⟧]*⟧/g,'').split(/\s+/).some(w=>w.length>=9)); // 29/12/2026: từ dài, ô hẹp trên điện thoại sẽ bẻ giữa chữ
+  const cot=n<=4?n:Math.ceil(n/2); return `<div class="opts gon${dai?' dai':''}" style="--cot:${cot}">`; }
 function sceneImg(q){return (q.assets.images.length===1)?q.assets.images[0]:null;}
 
 /* ================= DỰNG MÀN HÌNH CÂU HỎI ================= */
